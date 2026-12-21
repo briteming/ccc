@@ -1,9 +1,9 @@
 <template>
   <header class="ccc-nav">
-    <a href="/" class="ccc-logo" aria-label="CCC home"><span aria-hidden="true">CCC</span></a>
+    <a :href="$siteConfig.basePath + '/'" class="ccc-logo" aria-label="CCC home"><span aria-hidden="true">CCC</span></a>
     <nav aria-label="Main navigation">
-      <a href="/blog/">Blog</a>
-      <a href="/feed/atom.xml">Subscribe</a>
+      <a :href="$siteConfig.basePath + '/blog/'">Blog</a>
+      <a :href="$siteConfig.basePath + '/feed/atom.xml'">Subscribe</a>
       <SchemeSwitcher />
     </nav>
   </header>
