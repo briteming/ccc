@@ -15,7 +15,7 @@ Set `SITE_URL` to the real address of your site (no trailing slash). Upload the 
 
 ## Deploy
 
-Push to the `cloudflare` branch to build and deploy to the existing CCC Cloudflare Pages project. A push to the upstream `main` branch does not deploy CCC.
+Push to the `cloudflare` branch to build and deploy to the existing CCC Cloudflare Pages project. A push to `main` does not deploy CCC. GitHub Actions builds the two sites separately so the links and feed work at both the Cloudflare site root and the GitHub Pages `/ccc/` path.
 
 ## Add a post
 
