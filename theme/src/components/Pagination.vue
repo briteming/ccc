@@ -1,11 +1,11 @@
 <template>
   <nav class="container pagination" aria-label="Blog pages">
     <div class="prev-wrap">
-      <a v-if="page.pagination.hasNext" :href="page.pagination.nextLink" rel="prev">Newer posts</a>
+      <a v-if="page.pagination.hasNext" :href="$siteConfig.basePath + page.pagination.nextLink" rel="prev">Newer posts</a>
     </div>
     <span class="page-count">Page {{ page.pagination.current }} of {{ page.pagination.total }}</span>
     <div class="next-wrap">
-      <a v-if="page.pagination.hasPrev" :href="page.pagination.prevLink" rel="next">Older posts</a>
+      <a v-if="page.pagination.hasPrev" :href="$siteConfig.basePath + page.pagination.prevLink" rel="next">Older posts</a>
     </div>
   </nav>
 </template>
