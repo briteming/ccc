@@ -1,0 +1,77 @@
+name: Deploy CCC
+
+on:
+  push:
+    branches: [cloudflare]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ccc-production
+  cancel-in-progress: false
+
+jobs:
+  cloudflare:
+    name: Deploy to Cloudflare Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: ccc-production
+      url: https://ccc-1x6.pages.dev/
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Build static site
+        env:
+          SITE_URL: https://ccc-1x6.pages.dev
+        run: |
+          corepack yarn@1.22.22 install --frozen-lockfile --ignore-scripts
+          corepack yarn@1.22.22 build
+      - name: Publish to the existing ccc project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 01ad4f2307dc09f120a81ad9a4800d56
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx --yes wrangler@4.176.0 pages deploy public --project-name=ccc --branch=main --commit-hash="$GITHUB_SHA"
+
+  github-build:
+    name: Build for GitHub Pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Build static site with repository subpath
+        env:
+          SITE_URL: https://briteming.github.io/ccc
+        run: |
+          corepack yarn@1.22.22 install --frozen-lockfile --ignore-scripts
+          corepack yarn@1.22.22 build
+          node scripts/fix-pages-feed.cjs
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: public
+
+  github-pages:
+    name: Deploy to GitHub Pages
+    needs: github-build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish GitHub Pages artifact
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
