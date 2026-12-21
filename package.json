@@ -1,0 +1,19 @@
+{
+  "name": "ccc-clean-blog",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "saber",
+    "build": "saber build"
+  },
+  "dependencies": {
+    "@alterjs/saber": "0.14.1",
+    "@alterjs/saber-plugin-feed": "0.13.1",
+    "@alterjs/saber-plugin-query-posts": "0.13.0",
+    "@vue/compiler-sfc": "3.5.13",
+    "tinytime": "0.2.6",
+    "bulma": "0.9.1",
+    "sass": "1.77.8",
+    "sass-loader": "10.1.0"
+  }
+}
