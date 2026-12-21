@@ -10,11 +10,10 @@
       </section>
       <section class="tach-wrapper tach-blog-items">
         <p v-if="!page.posts || !page.posts.length" class="container horizon-gap">No posts yet.</p>
-        <div v-else class="container post-list columns is-mobile is-multiline">
+        <div v-else class="container horizon-gap post-list">
           <article
             v-for="post in page.posts"
-            :key="post.permalink"
-            class="post-card-wrap column is-4-desktop is-6-tablet is-12-mobile">
+            :key="post.permalink">
             <div class="post-card post-list-item">
 
               <div class="post-card-info">
@@ -85,6 +84,10 @@ export default {
 }
 
 .post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
   .post-card {
     width: 100%;
     height: 100%;
