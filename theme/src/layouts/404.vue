@@ -5,7 +5,7 @@
       <section class="tach-layout-header">
         <div class="container horizon-gap">
           <h1>404 Not Found</h1>
-          <p><a href="/">Go back to the home page</a></p>
+          <p><a :href="$siteConfig.basePath + '/'">Go back to the home page</a></p>
         </div>
       </section>
     </main>
