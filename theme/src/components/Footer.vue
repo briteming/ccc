@@ -14,7 +14,7 @@
         <section class="section column is-6">
           <!-- &#xfe0e; to prevent rendering ❤︎ as an emoji in iOS/Android -->
           <div class="copyright">
-            CCC <span aria-hidden="true">/</span> <a href="/feed/atom.xml">Atom feed</a>
+            CCC <span aria-hidden="true">/</span> <a :href="$siteConfig.basePath + '/feed/atom.xml'">Atom feed</a>
           </div>
         </section>
       </div>
